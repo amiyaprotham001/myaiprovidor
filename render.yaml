@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     autoDeploy: true
-    buildCommand: npm install --include=optional --no-audit --no-fund && npm run build
+    buildCommand: npm install --include=dev --include=optional --no-audit --no-fund && npm run build
     startCommand: npm start
     envVars:
       - key: NODE_ENV

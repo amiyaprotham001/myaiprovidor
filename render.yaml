@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: myaiprovidor
+    runtime: node
+    plan: free
+    autoDeploy: true
+    buildCommand: npm install --include=optional --no-audit --no-fund && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "true"
+      - key: NEON_SYNC_INTERVAL_MS
+        value: "60000"
+      - key: DATABASE_URL
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
